@@ -43,6 +43,12 @@ Join keys across the triad: identity fields (`id`, `uuid`, `version`, `provider`
 See [docs/guides/quickstart-write-a-bootstrap.md](docs/guides/quickstart-write-a-bootstrap.md) and the
 [02-onboard-your-agent](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/02-onboard-your-agent.md) one-pager in agent-standard-docs.
 
+## Trust model alignment
+
+Trust in Agentic Operations is a contextual, time-bounded, evidence-dependent and revocable decision — not a permanent property of an agent. This repository implements the **Identity and Provenance** and **Capability and Policy** aspects of the [Agentic Operations Trust Model](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md): the bootstrap profile binds the approved model, tool/MCP servers, secrets and environment to a verifiable workload (`integrity_wrapper`, CID, per-environment inventory record), so that what executes is what was approved. A dependency, model or environment change invalidates inherited trust and triggers re-validation. Binding invariant: **Bounded Lifetime** — authority and bindings carry explicit versions and environments, never open-ended trust.
+
+Org-level definition: the [trust model section of the organization profile](https://github.com/Agentic-Operation#the-agentic-operations-trust-model) · [AO-TM-001](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Branch convention `vibe/<slug>-5a1ad6`, draft PRs.
