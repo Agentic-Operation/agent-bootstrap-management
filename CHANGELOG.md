@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
+- Trust-model alignment: README section mapping Spec-444 (Identity & Provenance, Capability & Policy) to the Agentic Operations Trust Model (CR-AO-ORG-003).
 - Phase 0 communication package: triad overview, audience one-pagers, model management authority
   overview, glossary, FAQ, conformance cheat sheet, worked-example walkthrough, references index,
   architecture diagrams (mermaid).
