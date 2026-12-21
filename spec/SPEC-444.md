@@ -1,8 +1,10 @@
 # Spec-444 — AI Agent Bootstrap (normative draft v1.0.0-alpha)
 
-**Status:** Draft. **Base:** TM Forum TMF444 v1.0.0 (alpha) — this document is TMF444 plus the
-extensions in `annexes/delta-vs-TMF444.md` (marked **[EXT]**). TMF444 is an additive extension of an
-IG1412-compliant agent specification: all fields live under a `bootstrap_profile` root key.
+**Status:** Draft, re-based per AO-ATP-004 I-0 (owner decision 2026-12-21; governing mapping
+`AO-ATP-004-I0-rebase-mapping.md` v0.2.0 *Decided* in `Agentic-Operation/agent-conformance`).
+Historical lineage is provenance only, non-normative (TM Forum TMF444 v1.0.0 alpha) — see
+`annexes/MIGRATION-NOTE.md`. All fields live under a `bootstrap_profile` root key; extensions are
+marked **[EXT]** and tracked against the mapping rows.
 A bootstrap specification is a declarative YAML configuration that, processed by a runtime scaffolder,
 instantiates an AI agent as a runnable software component.
 
@@ -24,8 +26,11 @@ typescript | go | java | rust; `output_structure` ∈ modular | monolithic | mic
 
 ## §2 Skill Bindings [M] — `bootstrap_profile.skill_bindings`
 
-Per binding: `skill_id` [M] (string-equality join to profile §4.2 / card §5; TMF prefix mandatory),
-`bound_core_task` [M] (join to profile §4.1), `source_taxonomy` [M], `description` [R],
+Per binding: `skill_id` [M] (OpenDEA entity id, e.g. `dea:information-system-function-*`; shape per
+`conformance-kit/validators/opendea_refs.py`; string-equality join to profile §4.2 / card §5),
+`bound_core_task` [M] (`processes:*` id joining the profile §4.1 core tasks), `catalog_ref` [M]
+(AO-ATP-004 I-2 reference block: `catalog`, `pinned_version`, `entity_id`, `lifecycle_status`,
+`role`), `description` [R],
 `implementation.adapter` [M] ∈ huggingface_pipeline | mlflow_model | langgraph_subgraph | wayflow_node |
 python_function | custom; `implementation.model_ref` [R, required for model adapters];
 `implementation.entrypoint` [R]; `implementation.fallback_behavior` [O] ∈ cache_or_default |
@@ -52,7 +57,9 @@ autonomy re-certification. The authority record schema is normative in
 
 ## §3 Tool & MCP Server Configuration [M] — `tool_bindings` + `mcp_servers`
 
-`tool_bindings` maps tool name → binding (`type` ∈ mcp_tool | mcp_resource | rest_api | function;
+`tool_bindings` maps an integration interface ref (IFI/ISS OpenDEA entity id + `catalog_ref`,
+joining the profile §5.2 `integration_interface_ref` — cross-check C9) → binding (`type` ∈ mcp_tool |
+mcp_resource | rest_api | function;
 `mcp_server`, `function_name`, `resource_path`, `auth_scope`; each binding corresponds to a profile §5.2
 touchpoint). `mcp_servers[]`: `name` [M], `transport` ∈ stdio | sse | websocket | http [M], `command`/`args`
 [R for stdio; `${ENV_VAR}` placeholders resolved at deploy time], `env_secrets` [M] (names only — values
@@ -145,6 +152,7 @@ signing for production). Each entry: `script`, `fail_on_error` [M]. **[EXT]** ho
 
 ## Annexes
 
-- `annexes/delta-vs-TMF444.md`, `annexes/cross-check-manifest.md`, `annexes/self-check.md`
+- `annexes/MIGRATION-NOTE.md` (provenance + I-0 re-base record; the former `delta-vs-TMF444.md`
+  annex is retired into it), `annexes/cross-check-manifest.md` (C1–C24), `annexes/self-check.md`
 - `annexes/model-authority-record.schema.json` — normative Model Management Authority record schema
 - Worked example: `../examples/loyalty-agent/` (bootstrap.yaml + environments/ + inventory-record.yaml)

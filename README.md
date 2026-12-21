@@ -5,11 +5,13 @@ key) that, when processed by a runtime scaffolder, instantiates an AI agent as a
 runtime targeting, skill bindings to code/models, **tool & MCP server bindings**, protocol handlers,
 security/secrets injection, deployment & observability, validation, and lifecycle hooks.
 
-Spec-444 extensions over TM Forum **TMF444 v1.0.0** (alpha; delta in `spec/annexes/delta-vs-TMF44X.md`):
+Spec-444 extensions (marked **[EXT]**, tracked against the AO-ATP-004 I-0 mapping rows):
 per-environment `environments[]` overrides, `model_bindings` resolved through the Model Management
 Authority, and the **per-environment deployment/inventory record** (which agent version is live where).
 
-- **Status:** Draft — `spec/SPEC-444.md` v1.0.0-alpha merged on `main` (PRs #1–#3); comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs). **License:** Apache-2.0
+- **Status:** Draft — `spec/SPEC-444.md` v1.0.0-alpha merged on `main` (PRs #1–#3), re-based per
+  AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
+  provenance note in `spec/annexes/MIGRATION-NOTE.md`. **License:** Apache-2.0
 
 ## The triad (sibling repos)
 
@@ -20,17 +22,17 @@ Authority, and the **per-environment deployment/inventory record** (which agent 
 | Source | Spec-445 | [`agent-discovery-card`](https://github.com/Agentic-Operation/agent-discovery-card) |
 
 Join keys across the triad: identity fields (`id`, `uuid`, `version`, `provider`, CID, `integrity_wrapper`),
-`skill_id` string equality, bidirectional companion pointers — see the
+skill ids (OpenDEA entity ids + `catalog_ref` blocks), bidirectional companion pointers — see the
 [triad overview](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/00-triad-overview.md) in agent-standard-docs.
 
 ## Repository map
 
 | Directory | Purpose |
 |---|---|
-| `spec/` | Normative Spec-444 text + annexes (incl. model-authority record schema) |
+| `spec/` | Normative Spec-444 text + annexes (migration note, cross-check manifest C1–C24, self-check, model-authority record schema) |
 | `schemas/` | `bootstrap.schema.json` + environment-override schema + test vectors |
 | `examples/loyalty-agent/` | Worked example `bootstrap.yaml` + per-env override files |
-| `conformance-kit/` | YAML schema validator, Annex-E cross-check, CI templates, runtime integrity check |
+| `conformance-kit/` | Validators (I-0 re-based: `opendea_refs.py` + OpenDEA-only gates), test suites, CI templates, runtime integrity check |
 | `api/openapi/` | Bootstrap validation + scaffold API |
 | `tools/cli/` | `spec444 validate/scaffold/deploy --env <name>` CLI |
 | `integrations/` | Model authority resolution, secrets backends, Sigstore hooks, per-env deploy targets |

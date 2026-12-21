@@ -9,7 +9,7 @@
 ## Conformance impact
 
 - [ ] No change to normative spec text
-- [ ] Spec change — delta recorded in `spec/annexes/delta-vs-TMF44X.md`
+- [ ] Spec change — change recorded in `spec/annexes/MIGRATION-NOTE.md` with the AO-ATP-004 I-0 mapping row
 - [ ] Join-key change (identity fields / skill IDs / companion pointers) — mirrored in sibling repos
 
 ## Verification

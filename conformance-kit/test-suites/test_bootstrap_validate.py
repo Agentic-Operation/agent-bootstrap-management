@@ -43,9 +43,16 @@ def test_inventory_env_not_in_environments_fails():
 
 def test_bad_skill_id_fails():
     doc = yaml.safe_load(open(GOOD))
-    doc["bootstrap_profile"]["skill_bindings"][0]["skill_id"] = "OASF-3015"
+    doc["bootstrap_profile"]["skill_bindings"][0]["skill_id"] = "skill-3015"
     r = run(doc)
-    assert r.returncode == 1 and "bad skill_id" in r.stderr
+    assert r.returncode == 1 and "not an OpenDEA entity id" in r.stderr
+
+
+def test_missing_catalog_ref_fails():
+    doc = yaml.safe_load(open(GOOD))
+    del doc["bootstrap_profile"]["skill_bindings"][0]["catalog_ref"]
+    r = run(doc)
+    assert r.returncode == 1 and "catalog_ref" in r.stderr
 
 
 def test_warn_failure_policy_fails():

@@ -2,6 +2,27 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://specs.agentic-operation.dev/spec-444/bootstrap.schema.json",
   "title": "Spec-444 AI Agent Bootstrap Specification",
+  "$defs": {
+    "opendea_id": {
+      "type": "string",
+      "pattern": "^(dea|processes|isf|capabilities):[A-Za-z0-9][A-Za-z0-9:._-]*$"
+    },
+    "process_id": {
+      "type": "string",
+      "pattern": "^processes:[A-Za-z0-9][A-Za-z0-9:._-]*$"
+    },
+    "catalog_ref": {
+      "type": "object",
+      "required": ["catalog", "pinned_version", "entity_id", "lifecycle_status", "role"],
+      "properties": {
+        "catalog": {"type": "string", "pattern": "^(dea-catalog-[a-z0-9-]+|dea-governance|dea-metamodel|dea-architecture-framework|dea-metaframework|aocl)$"},
+        "pinned_version": {"type": "string", "minLength": 1},
+        "entity_id": {"$ref": "#/$defs/opendea_id"},
+        "lifecycle_status": {"type": "string", "minLength": 1},
+        "role": {"enum": ["skill", "capability", "process", "data", "information", "interface", "component", "guardrail", "model", "assessment"]}
+      }
+    }
+  },
   "type": "object",
   "required": ["bootstrap_profile"],
   "properties": {
@@ -35,11 +56,11 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["skill_id", "bound_core_task", "source_taxonomy", "implementation"],
+            "required": ["skill_id", "bound_core_task", "catalog_ref", "implementation"],
             "properties": {
-              "skill_id": {"type": "string", "pattern": "^(TMF-OASF [0-9]+|TMF-GB1033 F-[0-9]+|EXTENSION-[A-Za-z0-9-]+)$"},
-              "bound_core_task": {"type": "string"},
-              "source_taxonomy": {"type": "string"},
+              "skill_id": {"$ref": "#/$defs/opendea_id"},
+              "bound_core_task": {"$ref": "#/$defs/process_id"},
+              "catalog_ref": {"$ref": "#/$defs/catalog_ref"},
               "description": {"type": "string"},
               "implementation": {
                 "type": "object",
@@ -71,11 +92,13 @@
         },
         "tool_bindings": {
           "type": "object",
+          "propertyNames": {"$ref": "#/$defs/opendea_id"},
           "additionalProperties": {
             "type": "object",
             "required": ["type"],
             "properties": {
               "type": {"enum": ["mcp_tool", "mcp_resource", "rest_api", "function"]},
+              "catalog_ref": {"$ref": "#/$defs/catalog_ref"},
               "mcp_server": {"type": "string"},
               "function_name": {"type": "string"},
               "resource_path": {"type": "string"},
