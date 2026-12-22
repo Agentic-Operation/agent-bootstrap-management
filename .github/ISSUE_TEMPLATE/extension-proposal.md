@@ -5,7 +5,7 @@ labels: enhancement
 ---
 #### Proposal
 
-**TMF44X origin section** it extends (for delta annex)
+**Origin** — spec section it extends, or the OpenDEA catalog + CR for a new entity (see `spec/annexes/MIGRATION-NOTE.md` and the AO-ATP-004 I-0 re-base mapping)
 
 **Conformance class** ([M]/[R]/[O]/[M-conditional]) and rationale
 

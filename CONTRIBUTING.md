@@ -10,7 +10,7 @@
 ## Proposing changes to the spec
 
 - Open an issue using the **Extension proposal** template for any change to `spec/`.
-- Every extension must be recorded in `spec/annexes/delta-vs-TMF44X.md` with its TMF44X origin section.
+- Every extension must be recorded in `spec/annexes/MIGRATION-NOTE.md` with its origin and the AO-ATP-004 I-0 mapping row; new OpenDEA entities go through the owning catalog's CR process.
 - Conformance classes ([M]/[R]/[O]/[M-conditional]) are normative — instances cannot reassign them;
   propose class changes only via a spec-level issue with rationale.
 
