@@ -11,6 +11,35 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install jsonschema pyyaml pytest
+      - name: Resolve System Functions snapshot pin
+        id: system-functions-pin
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import yaml
+          manifest = yaml.safe_load(open("integrations/catalog-reference-pins.yaml"))
+          print("ref=" + manifest["catalogs"]["dea-catalog-system-functions"]["pinned_commit"])
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-catalog-system-functions
+          ref: ${{ steps.system-functions-pin.outputs.ref }}
+          path: sibling/system-functions
+      - name: Audit pinned System Functions references
+        run: |
+          snapshot_commit="$(git -C sibling/system-functions rev-parse HEAD)"
+          python conformance-kit/validators/catalog_reference_pins.py \
+            --manifest integrations/catalog-reference-pins.yaml \
+            --artifact examples/loyalty-agent/bootstrap.yaml \
+            --snapshot sibling/system-functions \
+            --snapshot-commit "$snapshot_commit" \
+            --report "$RUNNER_TEMP/system-functions-reference-report.json" \
+            --report-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: system-functions-reference-audit
+          path: ${{ runner.temp }}/system-functions-reference-report.json
+          if-no-files-found: ignore
       - run: python conformance-kit/validators/bootstrap_validate.py examples/loyalty-agent/bootstrap.yaml
       - run: python tools/cli/spec444.py validate examples/loyalty-agent/bootstrap.yaml
       - run: python tools/cli/spec444.py scaffold examples/loyalty-agent/bootstrap.yaml --out /tmp/scaffold-smoke

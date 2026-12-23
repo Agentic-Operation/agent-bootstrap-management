@@ -40,6 +40,30 @@ def validate(doc, errors):
         if impl.get("model_ref"):
             model_refs.add(impl["model_ref"].split("@")[0])
 
+    system_function_refs = [
+        s for s in bp.get("skill_bindings", [])
+        if (s.get("catalog_ref") or {}).get("catalog") == "dea-catalog-system-functions"
+    ]
+    reference_mode = bp.get("system_function_reference_mode")
+    if reference_mode not in ("planning_design_time", "production"):
+        errors.append("system_function_reference_mode must be planning_design_time or production")
+    for binding in system_function_refs:
+        lifecycle = (binding.get("catalog_ref") or {}).get("lifecycle_status")
+        if reference_mode == "production" and lifecycle != "active":
+            errors.append(
+                f"skill_bindings: {binding.get('skill_id')} lifecycle {lifecycle!r} "
+                "is not referenceable in production mode (active required)"
+            )
+        elif reference_mode == "planning_design_time" and lifecycle not in ("planned", "active"):
+            errors.append(
+                f"skill_bindings: {binding.get('skill_id')} lifecycle {lifecycle!r} "
+                "is not permitted for planning/design-time references"
+            )
+    if reference_mode == "planning_design_time" and bp.get("inventory"):
+        errors.append(
+            "planning_design_time System Function references must not claim deployed inventory"
+        )
+
     mb = {m["model_id"] for m in bp.get("model_bindings", [])}  # [EXT §2.2]
     for r in model_refs - mb:
         errors.append(f"model_bindings [EXT]: model_ref {r!r} has no authority binding (model_id/version/cid)")

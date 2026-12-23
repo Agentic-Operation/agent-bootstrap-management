@@ -28,12 +28,13 @@
   "properties": {
     "bootstrap_profile": {
       "type": "object",
-      "required": ["id", "uuid", "version", "provider", "generation", "skill_bindings", "tool_bindings", "security_config", "validation", "lifecycle_hooks"],
+      "required": ["id", "uuid", "version", "provider", "system_function_reference_mode", "generation", "skill_bindings", "tool_bindings", "security_config", "validation", "lifecycle_hooks"],
       "properties": {
         "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-_]*(-bootstrap)?$"},
         "uuid": {"type": "string", "format": "uuid"},
         "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z0-9.]+)?$"},
         "provider": {"type": "string", "minLength": 1},
+        "system_function_reference_mode": {"enum": ["planning_design_time", "production"]},
         "content_identifier_cid": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
         "spec443_profile_ref": {"type": "string"},
         "spec445_agent_card_ref": {"type": "string"},

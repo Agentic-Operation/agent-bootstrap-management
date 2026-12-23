@@ -1,0 +1,37 @@
+manifest_version: 1
+consumer:
+  repository: Agentic-Operation/agent-bootstrap-management
+  artifacts:
+    - examples/loyalty-agent/bootstrap.yaml
+
+catalogs:
+  dea-catalog-system-functions:
+    repository: technehub-labs/dea-catalog-system-functions
+    catalog_id: dea-catalog-information-system-functions
+    release_label: v1-alpha/index-1.3
+    pinned_version: "1.3"
+    pinned_commit: 0bf44e27587a969481f7fdd2259c8f3b26d4a998
+    current_version: "1.3"
+    current_commit: 0bf44e27587a969481f7fdd2259c8f3b26d4a998
+    owner_confirmation:
+      confirmed_by: emmanuel-a-otchere
+      confirmed_at: "2026-12-23"
+      evidence_url: https://github.com/technehub-labs/dea-catalog-system-functions/issues/25#issuecomment-7978213034
+    declaration:
+      paths_from_index: entities/v1-alpha/index.yaml
+      index_entries_path: domains
+      index_file_field: index
+      entities_path: functions
+      id_field: id
+      lifecycle_field: lifecycle_status
+      admission_field: null
+    lifecycle_policy:
+      proposed: provisional_or_draft_only
+      planned: planning_and_design_time_only
+      active: ordinary_current_use
+      deprecated: existing_continuity_and_historical_only
+      retired: historical_as_of_only
+    production_referenceability:
+      allowed_lifecycle_statuses:
+        - active
+      planned_use: planning_design_time_only

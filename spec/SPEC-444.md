@@ -36,6 +36,19 @@ python_function | custom; `implementation.model_ref` [R, required for model adap
 `implementation.entrypoint` [R]; `implementation.fallback_behavior` [O] ∈ cache_or_default |
 retry_with_backoff | fail_closed | custom.
 
+**System Function lifecycle and use mode [M]** — `bootstrap_profile.system_function_reference_mode` is
+`planning_design_time` or `production`. Under the owner-confirmed System Functions catalogue policy,
+`planned` targets may be referenced only in planning/design-time artifacts; they do not establish
+implementation, deployment, runtime availability, or production referenceability. Production mode
+requires every System Function target to be `active`. A planning/design-time bootstrap containing
+planned System Function references MUST have an empty `inventory`; environment override definitions
+may describe future deployment intent but do not constitute deployed instances. The consumer-owned
+pin manifest in `integrations/catalog-reference-pins.yaml` records the exact catalogue revision,
+owner evidence, root-index declaration adapter, and lifecycle policy. CI resolves references against
+the pinned root-index surface; it does not infer authority from unlisted directories. The current
+Loyalty example is planning-only pending owner-approved admission or reviewed replacement of
+unresolvable identifiers.
+
 ### §2.2 Model Bindings [EXT] [M-cond: any model-based adapter]
 
 `bootstrap_profile.model_bindings` — one entry per model referenced by `skill_bindings`:

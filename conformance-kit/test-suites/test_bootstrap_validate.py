@@ -36,7 +36,7 @@ def test_model_ref_without_binding_fails():
 
 def test_inventory_env_not_in_environments_fails():
     doc = yaml.safe_load(open(GOOD))
-    doc["bootstrap_profile"]["inventory"][0]["environment"] = "qa"
+    doc["bootstrap_profile"]["inventory"] = [{"environment": "qa"}]
     r = run(doc)
     assert r.returncode == 1 and "not in environments" in r.stderr
 
@@ -53,6 +53,28 @@ def test_missing_catalog_ref_fails():
     del doc["bootstrap_profile"]["skill_bindings"][0]["catalog_ref"]
     r = run(doc)
     assert r.returncode == 1 and "catalog_ref" in r.stderr
+
+
+def test_planned_system_functions_require_planning_mode_and_empty_inventory():
+    doc = yaml.safe_load(open(GOOD))
+    bp = doc["bootstrap_profile"]
+    bp["system_function_reference_mode"] = "production"
+    r = run(doc)
+    assert r.returncode == 1 and "active required" in r.stderr
+
+    bp["system_function_reference_mode"] = "planning_design_time"
+    bp["inventory"] = [{"environment": "dev", "instance_id": "example"}]
+    r = run(doc)
+    assert r.returncode == 1 and "must not claim deployed inventory" in r.stderr
+
+
+def test_planned_system_functions_are_valid_in_planning_mode_without_inventory():
+    doc = yaml.safe_load(open(GOOD))
+    bp = doc["bootstrap_profile"]
+    bp["system_function_reference_mode"] = "planning_design_time"
+    bp["inventory"] = []
+    r = run(doc)
+    assert r.returncode == 0, r.stderr
 
 
 def test_warn_failure_policy_fails():

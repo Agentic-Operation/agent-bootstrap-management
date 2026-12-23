@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Added (CR-024 consumer adoption)
+
+- Consumer-owned System Functions pin manifest and offline root-index validator; Spec-444 now distinguishes planning/design-time references from production references and rejects deployed inventory while System Function targets remain planned. The current source audit records six unresolved example IDs for follow-up rather than inventing references; the executable audit confirms all 644 physical function records are in the root-index population.
+
 ### Changed
 
 - **AO-ATP-004 I-0 re-base** (owner decision 2026-12-21; governing mapping `AO-ATP-004-I0-rebase-mapping.md` v0.2.0 *Decided*): spec text, JSON schema, worked example, conformance-kit validators and docs now reference **OpenDEA entity ids with `catalog_ref` blocks only**. Highlights: `skill_bindings[].skill_id` as `dea:information-system-function-*` ids + `catalog_ref` (the `source_taxonomy` field is retired), `bound_core_task` as BP `processes:*` refs, `tool_bindings` keys as IFI/ISS `integration-interface` refs + `catalog_ref` (C9), ratified extension namespace `https://github.com/Agentic-Operation/.github/extensions/` (OP-1). The `delta-vs-TMF444.md` annex is retired into `spec/annexes/MIGRATION-NOTE.md`; the cross-check manifest is extended to C1–C24 (catalog-reference joins enforced by the I-1 gate). Conformance-kit validators replaced with the canonical re-based versions from agent-conformance (+ `opendea_refs.py`). **OP-6:** core-task → BP process assignments in the worked example mirror the Spec-443 profile PR and are proposals for owner confirmation.
