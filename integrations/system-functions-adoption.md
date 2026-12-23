@@ -2,19 +2,19 @@
 
 **Consumer:** Agentic-Operation/agent-bootstrap-management  
 **Source:** technehub-labs/dea-catalog-system-functions  
-**Adoption state:** staged; reference-resolution audit is report-only pending source/consumer remediation.
+**Adoption state:** source references resolved at the pinned snapshot; audit remains report-only pending coordinated Spec-443/444/445 alignment.
 
 ## Approved source pin
 
 The consumer-owned pin manifest is `integrations/catalog-reference-pins.yaml`. It records:
 
-- the owner-confirmed catalogue revision `v1-alpha/index-1.3`;
-- the exact commit SHA used for both the pinned and current views;
+- the owner-approved catalogue revision `v1-alpha/index-1.4`;
+- the exact immutable commit SHA `bdd504363a768e688c8deb17ddcf3814bba0a7cd` used for both the pinned and current views;
 - the owner-confirmation evidence from catalogue issue #25;
 - the authoritative declaration adapter: root `entities/v1-alpha/index.yaml` → `domains[].index` → each domain index's `functions[]`;
 - the lifecycle policy confirmed by the Information System Function domain owner.
 
-The inline `catalog_ref.pinned_version` remains `1.3`, matching the catalogue root index's declared version. The release label `v1-alpha/index-1.3` is recorded separately to avoid conflating the release label with the index's version field.
+The inline `catalog_ref.pinned_version` is `1.4`, matching the catalogue root index's declared version. The release label `v1-alpha/index-1.4` is recorded separately to avoid conflating the release label with the index's version field. The exact commit is the immutable source snapshot; later catalogue changes do not mutate this pin.
 
 ## Lifecycle boundary
 
@@ -24,15 +24,21 @@ Spec-444 therefore requires `system_function_reference_mode: planning_design_tim
 
 ## Root-index audit findings
 
-The root index enumerates 15 domain indexes containing **644** function entries. The pinned repository contains **644** physical `function.yaml` records; the consumer audit confirms that the physical records and owner-declared index population reconcile at this revision, with no unindexed function records.
+The root index enumerates 15 domain indexes containing **650** function entries. The pinned repository contains **650** physical `function.yaml` records; the consumer audit must confirm that the physical records and owner-declared index population reconcile at this revision, with no unindexed function records.
 
-The Loyalty Management Agent bootstrap has seven System Function references. The current pinned root-index surface resolves only one of them; six produce XREF-001 dangling-reference findings. The audit workflow retains the full JSON report as an artifact and is temporarily report-only so the adoption PR can land without disguising or silently replacing those references.
+The Loyalty Management Agent bootstrap has seven System Function references. The six previously unresolved identifiers have now been admitted by the catalogue owner and are present in the v1.4 root-index declaration surface alongside the previously resolving reference. The refreshed audit must verify all seven resolutions against the pinned commit. The audit workflow retains the full JSON report as an artifact and remains report-only while the coordinated Spec-443/444/445 adoption is completed.
 
-These findings require explicit remediation before the reference audit becomes a blocking CI gate:
+The source-side identifier remediation is complete through owner-approved catalogue admission. The remaining adoption gates are:
 
-1. Resolve the six missing IDs through owner-approved catalogue admission or correct the consuming references through a reviewed semantic mapping.
-2. After the source and consumer changes are merged, remove report-only mode and make the snapshot audit a required gate.
+1. Verify that the refreshed consumer audit resolves all seven references through the declared root-index surface, without directory scanning or fallback substitution.
+2. Complete coordinated Spec-443 / Spec-444 / Spec-445 alignment, including removal of unsupported deployment-instance claims from the Spec-445 worked card.
+3. Only after that coordinated review, convert the report-only audit to a blocking required gate.
 
 ## Temporal and runtime semantics
 
 The pin is immutable evidence of what the consumer referenced. A later upstream revision triggers re-validation of continued use; it does not rewrite the consumer artifact's historical identity. The reference is embedded in the consumer artifact, is resolved as-of-pin during validation, and is never resolved by a deployed runtime.
+
+
+## P6 source admission evidence
+
+The six loyalty function identifiers were admitted by catalogue-owner disposition recorded in [CR-IS-CAT-01C-P6](https://github.com/technehub-labs/dea-catalog-system-functions/blob/bdd504363a768e688c8deb17ddcf3814bba0a7cd/change-requests/CR-IS-CAT-01C-P6-agentic-loyalty-function-admission.md) and implemented in [catalogue PR #29](https://github.com/technehub-labs/dea-catalog-system-functions/pull/29). The source records remain `planned`; this does not establish production implementation or referenceability.

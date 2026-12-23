@@ -8,11 +8,11 @@ catalogs:
   dea-catalog-system-functions:
     repository: technehub-labs/dea-catalog-system-functions
     catalog_id: dea-catalog-information-system-functions
-    release_label: v1-alpha/index-1.3
-    pinned_version: "1.3"
-    pinned_commit: 0bf44e27587a969481f7fdd2259c8f3b26d4a998
-    current_version: "1.3"
-    current_commit: 0bf44e27587a969481f7fdd2259c8f3b26d4a998
+    release_label: v1-alpha/index-1.4
+    pinned_version: "1.4"
+    pinned_commit: bdd504363a768e688c8deb17ddcf3814bba0a7cd
+    current_version: "1.4"
+    current_commit: bdd504363a768e688c8deb17ddcf3814bba0a7cd
     owner_confirmation:
       confirmed_by: emmanuel-a-otchere
       confirmed_at: "2026-12-23"
