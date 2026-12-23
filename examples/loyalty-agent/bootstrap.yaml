@@ -31,32 +31,32 @@ bootstrap_profile:
   skill_bindings:                        # cross-check C7/C8: spec-443 §4.2 / §4.1 (OpenDEA ids + catalog_ref)
     - skill_id: "dea:information-system-function-loyalty-lifecycle-enrolment"
       bound_core_task: "processes:process-pr-improve-t6uvan"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-loyalty-lifecycle-enrolment", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-loyalty-lifecycle-enrolment", lifecycle_status: planned, role: skill}
       description: "Progressive enrolment with consent capture"
       implementation: {adapter: python_function, entrypoint: "src.skills.enrolment::enrol_member", fallback_behavior: cache_or_default}
     - skill_id: "dea:information-system-function-loyalty-lifecycle-tier-progression"
       bound_core_task: "processes:process-pr-improve-t6uvan"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-loyalty-lifecycle-tier-progression", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-loyalty-lifecycle-tier-progression", lifecycle_status: planned, role: skill}
       implementation: {adapter: wayflow_node, entrypoint: "src.skills.tier::progress_tier"}
     - skill_id: "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case"
       bound_core_task: "processes:process-pr-operate-bbe384"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case", lifecycle_status: planned, role: skill}
       implementation: {adapter: wayflow_node, entrypoint: "src.skills.redemption::validate_multi_currency", fallback_behavior: cache_or_default}
     - skill_id: "dea:information-system-function-loyalty-tier-grace-period"
       bound_core_task: "processes:process-pr-design-pxydu3"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-loyalty-tier-grace-period", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-loyalty-tier-grace-period", lifecycle_status: planned, role: skill}
       implementation: {adapter: python_function, entrypoint: "src.skills.tier::grace_period"}
     - skill_id: "dea:information-system-function-loyalty-tier-fast-track"
       bound_core_task: "processes:process-pr-design-pxydu3"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-loyalty-tier-fast-track", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-loyalty-tier-fast-track", lifecycle_status: planned, role: skill}
       implementation: {adapter: python_function, entrypoint: "src.skills.tier::fast_track"}
     - skill_id: "dea:information-system-function-loyalty-analytics-churn-scoring"
       bound_core_task: "processes:process-pr-build-nygvw7"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-loyalty-analytics-churn-scoring", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-loyalty-analytics-churn-scoring", lifecycle_status: planned, role: skill}
       implementation: {adapter: mlflow_model, model_ref: "churn-scorer@2.3.1", fallback_behavior: fail_closed}
     - skill_id: "dea:information-system-function-loyalty-campaign-winback-offer-selection"
       bound_core_task: "processes:process-pr-build-nygvw7"
-      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.3", entity_id: "dea:information-system-function-loyalty-campaign-winback-offer-selection", lifecycle_status: planned, role: skill}
+      catalog_ref: {catalog: dea-catalog-system-functions, pinned_version: "1.4", entity_id: "dea:information-system-function-loyalty-campaign-winback-offer-selection", lifecycle_status: planned, role: skill}
       implementation: {adapter: mlflow_model, model_ref: "offer-selector@1.4.2", fallback_behavior: cache_or_default}
 
   model_bindings:                        # [EXT §2.2] cross-check C19 with profile §9.2 + card modelGovernance
