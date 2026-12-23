@@ -34,7 +34,6 @@ The coordinated adoption gates are complete: Spec-443, Spec-444 and Spec-445 car
 
 The pin is immutable evidence of what the consumer referenced. A later upstream revision triggers re-validation of continued use; it does not rewrite the consumer artifact's historical identity. The reference is embedded in the consumer artifact, is resolved as-of-pin during validation, and is never resolved by a deployed runtime.
 
-
 ## P6 source admission evidence
 
 The six loyalty function identifiers were admitted by catalogue-owner disposition recorded in [CR-IS-CAT-01C-P6](https://github.com/technehub-labs/dea-catalog-system-functions/blob/bdd504363a768e688c8deb17ddcf3814bba0a7cd/change-requests/CR-IS-CAT-01C-P6-agentic-loyalty-function-admission.md) and implemented in [catalogue PR #29](https://github.com/technehub-labs/dea-catalog-system-functions/pull/29). The source records remain `planned`; this does not establish production implementation or referenceability.
