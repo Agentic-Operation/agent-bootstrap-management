@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
-- Consumer-owned System Functions pin manifest and offline root-index validator; Spec-444 now distinguishes planning/design-time references from production references and rejects deployed inventory while System Function targets remain planned. The current source audit records six unresolved example IDs and three physical-but-unindexed records for follow-up rather than inventing references.
+- Consumer-owned System Functions pin manifest and offline root-index validator; Spec-444 now distinguishes planning/design-time references from production references and rejects deployed inventory while System Function targets remain planned. The current source audit records six unresolved example IDs for follow-up rather than inventing references; the executable audit confirms all 644 physical function records are in the root-index population.
 
 ### Changed
 
