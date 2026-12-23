@@ -45,9 +45,7 @@ planned System Function references MUST have an empty `inventory`; environment o
 may describe future deployment intent but do not constitute deployed instances. The consumer-owned
 pin manifest in `integrations/catalog-reference-pins.yaml` records the exact catalogue revision,
 owner evidence, root-index declaration adapter, and lifecycle policy. CI resolves references against
-the pinned root-index surface; it does not infer authority from unlisted directories. The current
-Loyalty example is planning-only pending owner-approved admission or reviewed replacement of
-unresolvable identifiers.
+the pinned root-index surface; it does not infer authority from unlisted directories. The current Loyalty example is planning-only. Its seven System Function references are admitted in the owner-pinned v1.4 snapshot; each inline catalog_ref.pinned_version MUST match the consumer pin manifest. The report-only audit verifies root-index resolution and lifecycle constraints while coordinated Spec-443/444/445 adoption remains in progress.
 
 ### §2.2 Model Bindings [EXT] [M-cond: any model-based adapter]
 
