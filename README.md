@@ -22,7 +22,10 @@ Authority, and the **per-environment deployment/inventory record** (which agent 
 | Source | Spec-445 | [`agent-discovery-card`](https://github.com/Agentic-Operation/agent-discovery-card) |
 
 Join keys across the triad: identity fields (`id`, `uuid`, `version`, `provider`, CID, `integrity_wrapper`),
-skill ids (OpenDEA entity ids + `catalog_ref` blocks), bidirectional companion pointers — see the
+skill ids (OpenDEA entity ids + `catalog_ref` blocks), and bidirectional companion pointers. System
+Function references are pinned to the owner-confirmed root-index surface; `planned` entries are
+planning/design-time only and cannot support deployed inventory or production mode. See
+[integration adoption notes](integrations/system-functions-adoption.md) and the
 [triad overview](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/00-triad-overview.md) in agent-standard-docs.
 
 ## Repository map
@@ -36,6 +39,7 @@ skill ids (OpenDEA entity ids + `catalog_ref` blocks), bidirectional companion p
 | `api/openapi/` | Bootstrap validation + scaffold API |
 | `tools/cli/` | `spec444 validate/scaffold/deploy --env <name>` CLI |
 | `integrations/` | Model authority resolution, secrets backends, Sigstore hooks, per-env deploy targets |
+| `integrations/catalog-reference-pins.yaml` | Consumer-owned OpenDEA catalogue pins, owner evidence and root-index declaration boundary; `system-functions-adoption.md` records the current audit disposition |
 | `user-tools/` | Scaffolded project skeletons, CI templates |
 | `docs/communication/` | Pointer to the canonical comms pack in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs) |
 | `docs/guides/` `docs/architecture/` `docs/references/` | Quickstarts, diagrams, related sources |
