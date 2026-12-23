@@ -79,17 +79,30 @@ def fixture(tmp_path):
     return manifest, artifact, snapshot
 
 
-def test_valid_planning_reference_resolves_and_reports_unindexed_file(tmp_path):
+def test_unindexed_physical_record_fails_blocking_audit(tmp_path):
     manifest, artifact, snapshot = fixture(tmp_path)
     report = validate(manifest, artifact, snapshot, "abc123")
-    assert report["ok"] is True
+    assert report["ok"] is False
     assert report["indexed_function_count"] == 2
     assert report["physical_function_record_count"] == 3
     assert report["unindexed_function_ids"] == [
         "dea:information-system-function-unindexed"
     ]
+    assert any("outside the root-index declaration" in error for error in report["errors"])
     assert report["references_resolved"] == 1
     assert report["planned_reference_count"] == 1
+
+
+def test_fully_reconciled_snapshot_passes(tmp_path):
+    manifest, artifact, snapshot = fixture(tmp_path)
+    orphan = snapshot / "entities/v1-alpha/domains/identity/functions/dea-isf-orphan/function.yaml"
+    orphan.unlink()
+    orphan.parent.rmdir()
+    report = validate(manifest, artifact, snapshot, "abc123")
+    assert report["ok"] is True
+    assert report["indexed_function_count"] == 2
+    assert report["physical_function_record_count"] == 2
+    assert report["unindexed_function_ids"] == []
 
 
 def test_missing_reference_is_dangling(tmp_path):
