@@ -24,14 +24,13 @@ Spec-444 therefore requires `system_function_reference_mode: planning_design_tim
 
 ## Root-index audit findings
 
-The root index enumerates 15 domain indexes containing **641** function entries. The pinned repository contains **644** physical `function.yaml` records; three records are not in the owner-declared root-index population and are not referenceable through this pin.
+The root index enumerates 15 domain indexes containing **644** function entries. The pinned repository contains **644** physical `function.yaml` records; the consumer audit confirms that the physical records and owner-declared index population reconcile at this revision, with no unindexed function records.
 
 The Loyalty Management Agent bootstrap has seven System Function references. The current pinned root-index surface resolves only one of them; six produce XREF-001 dangling-reference findings. The audit workflow retains the full JSON report as an artifact and is temporarily report-only so the adoption PR can land without disguising or silently replacing those references.
 
 These findings require explicit remediation before the reference audit becomes a blocking CI gate:
 
 1. Resolve the six missing IDs through owner-approved catalogue admission or correct the consuming references through a reviewed semantic mapping.
-2. Reconcile the three physical-but-unindexed function records with the catalogue owner; do not expand the declaration surface by scanning directories.
 3. After the source and consumer changes are merged, remove report-only mode and make the snapshot audit a required gate.
 
 ## Temporal and runtime semantics
