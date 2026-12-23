@@ -45,7 +45,7 @@ planned System Function references MUST have an empty `inventory`; environment o
 may describe future deployment intent but do not constitute deployed instances. The consumer-owned
 pin manifest in `integrations/catalog-reference-pins.yaml` records the exact catalogue revision,
 owner evidence, root-index declaration adapter, and lifecycle policy. CI resolves references against
-the pinned root-index surface; it does not infer authority from unlisted directories. The current Loyalty example is planning-only. Its seven System Function references are admitted in the owner-pinned v1.4 snapshot; each inline catalog_ref.pinned_version MUST match the consumer pin manifest. The report-only audit verifies root-index resolution and lifecycle constraints while coordinated Spec-443/444/445 adoption remains in progress.
+the pinned root-index surface; it does not infer authority from unlisted directories. The current Loyalty example is planning-only. Its seven System Function references are admitted in the owner-pinned v1.4 snapshot; each inline catalog_ref.pinned_version MUST match the consumer pin manifest. The System Functions reference audit is a blocking CI gate. A conformant build MUST resolve every declared System Function reference against the immutable consumer-pinned root-index surface, reconcile the complete physical record population with the declared indexes, and produce no audit errors. The gate MUST fail on dangling references, pin or lifecycle mismatches, unindexed physical records, or disagreement between physical and indexed record counts. The JSON audit report is retained as a workflow artifact on both success and failure. The audit is design-time validation only; it does not imply runtime resolution, implementation, deployment, or production referenceability.
 
 ### §2.2 Model Bindings [EXT] [M-cond: any model-based adapter]
 
@@ -164,6 +164,6 @@ signing for production). Each entry: `script`, `fail_on_error` [M]. **[EXT]** ho
 ## Annexes
 
 - `annexes/MIGRATION-NOTE.md` (provenance + I-0 re-base record; the former `delta-vs-TMF444.md`
-  annex is retired into it), `annexes/cross-check-manifest.md` (C1–C24), `annexes/self-check.md`
+  annex is retired into it), `annexes/cross-check-manifest.md` (C1–C25), `annexes/self-check.md`
 - `annexes/model-authority-record.schema.json` — normative Model Management Authority record schema
 - Worked example: `../examples/loyalty-agent/` (bootstrap.yaml + environments/ + inventory-record.yaml)

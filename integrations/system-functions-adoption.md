@@ -2,7 +2,7 @@
 
 **Consumer:** Agentic-Operation/agent-bootstrap-management  
 **Source:** technehub-labs/dea-catalog-system-functions  
-**Adoption state:** source references resolved at the pinned snapshot; audit remains report-only pending coordinated Spec-443/444/445 alignment.
+**Adoption state:** coordinated Spec-443/444/445 references are aligned; the pinned System Functions audit is a blocking CI gate.
 
 ## Approved source pin
 
@@ -26,13 +26,9 @@ Spec-444 therefore requires `system_function_reference_mode: planning_design_tim
 
 The root index enumerates 15 domain indexes containing **650** function entries. The pinned repository contains **650** physical `function.yaml` records; the consumer audit must confirm that the physical records and owner-declared index population reconcile at this revision, with no unindexed function records.
 
-The Loyalty Management Agent bootstrap has seven System Function references. The six previously unresolved identifiers have now been admitted by the catalogue owner and are present in the v1.4 root-index declaration surface alongside the previously resolving reference. All seven inline System Function catalog_ref entries in the worked bootstrap now declare pinned_version 1.4, matching the consumer pin manifest. The report-only audit verifies all seven resolutions against the pinned commit and records findings without gating CI. The audit workflow retains the full JSON report as an artifact and remains report-only while the coordinated Spec-443/444/445 adoption is completed.
+The Loyalty Management Agent bootstrap has seven System Function references. The six previously unresolved identifiers have now been admitted by the catalogue owner and are present in the v1.4 root-index declaration surface alongside the previously resolving reference. All seven inline System Function catalog_ref entries in the worked bootstrap now declare pinned_version 1.4, matching the consumer pin manifest. The blocking audit resolves all seven references against the pinned commit through the owner-declared root-index surface. The audited snapshot contains 15 declared domain indexes, 650 indexed function entries and 650 physical `function.yaml` records, with all seven references resolved, all seven still `planned`, and no audit errors or warnings. The workflow retains the complete JSON report as an artifact on success and failure.
 
-The source-side identifier remediation is complete through owner-approved catalogue admission. The remaining adoption gates are:
-
-1. Verify that the refreshed consumer audit resolves all seven references through the declared root-index surface, without directory scanning or fallback substitution.
-2. Complete coordinated Spec-443 / Spec-444 / Spec-445 alignment, including removal of unsupported deployment-instance claims from the Spec-445 worked card.
-3. Only after that coordinated review, convert the report-only audit to a blocking required gate.
+The coordinated adoption gates are complete: Spec-443, Spec-444 and Spec-445 carry the same v1.4 references; C20 enforces exact environment-name equality; C25 enforces complete `catalog_ref` equality; and the Spec-445 worked card distinguishes planned environment targets from deployed runtime instances. The audit now fails CI on dangling references, lifecycle or pin mismatches, unindexed physical records, and physical/index population-count disagreement.
 
 ## Temporal and runtime semantics
 

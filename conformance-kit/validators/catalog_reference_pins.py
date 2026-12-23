@@ -93,6 +93,10 @@ def load_declared_functions(snapshot: Path, spec: dict, errors: list[str]):
         if entity_id:
             physical_ids.add(entity_id)
     unindexed = sorted(physical_ids - set(indexed))
+    if unindexed:
+        errors.append(f"{len(unindexed)} physical function record(s) are outside the root-index declaration and are not referenceable through this pin: " + ", ".join(unindexed))
+    if len(physical_files) != len(indexed):
+        errors.append(f"physical function record count {len(physical_files)} does not match declared indexed function count {len(indexed)}")
     return indexed, len(physical_files), unindexed, len(entries)
 
 

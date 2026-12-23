@@ -23,3 +23,5 @@ blocks are defined in `conformance-kit/validators/opendea_refs.py` (AO-ATP-004 I
   interface refs, `catalog_ref` blocks) resolves in the pinned catalog clone set, with no
   retired/deprecated targets, no planned/candidate targets in production-bound artifacts
   (`--strict`), and no version-pin drift (`--expect-version`).
+- C25: for every shared skill id, the complete `catalog_ref` block (catalog, pinned version,
+  entity id, lifecycle status, role) is identical across Spec-443, Spec-444 and Spec-445.
