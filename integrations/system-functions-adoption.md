@@ -31,7 +31,7 @@ The Loyalty Management Agent bootstrap has seven System Function references. The
 These findings require explicit remediation before the reference audit becomes a blocking CI gate:
 
 1. Resolve the six missing IDs through owner-approved catalogue admission or correct the consuming references through a reviewed semantic mapping.
-3. After the source and consumer changes are merged, remove report-only mode and make the snapshot audit a required gate.
+2. After the source and consumer changes are merged, remove report-only mode and make the snapshot audit a required gate.
 
 ## Temporal and runtime semantics
 
