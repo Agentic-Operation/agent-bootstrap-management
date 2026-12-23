@@ -26,7 +26,7 @@ Spec-444 therefore requires `system_function_reference_mode: planning_design_tim
 
 The root index enumerates 15 domain indexes containing **650** function entries. The pinned repository contains **650** physical `function.yaml` records; the consumer audit must confirm that the physical records and owner-declared index population reconcile at this revision, with no unindexed function records.
 
-The Loyalty Management Agent bootstrap has seven System Function references. The six previously unresolved identifiers have now been admitted by the catalogue owner and are present in the v1.4 root-index declaration surface alongside the previously resolving reference. The refreshed audit must verify all seven resolutions against the pinned commit. The audit workflow retains the full JSON report as an artifact and remains report-only while the coordinated Spec-443/444/445 adoption is completed.
+The Loyalty Management Agent bootstrap has seven System Function references. The six previously unresolved identifiers have now been admitted by the catalogue owner and are present in the v1.4 root-index declaration surface alongside the previously resolving reference. All seven inline System Function catalog_ref entries in the worked bootstrap now declare pinned_version 1.4, matching the consumer pin manifest. The report-only audit verifies all seven resolutions against the pinned commit and records findings without gating CI. The audit workflow retains the full JSON report as an artifact and remains report-only while the coordinated Spec-443/444/445 adoption is completed.
 
 The source-side identifier remediation is complete through owner-approved catalogue admission. The remaining adoption gates are:
 
