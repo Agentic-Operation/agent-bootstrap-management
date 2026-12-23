@@ -8,6 +8,8 @@ bootstrap_profile:
   uuid: 9e3b2f5d-4a8c-4f6e-8b1d-7c9a2e5f3b6d
   version: 1.0.0-stable
   provider: AI4X Contact Center Project Team
+  # All referenced System Functions are planned; this specimen is planning-only.
+  system_function_reference_mode: planning_design_time
   content_identifier_cid: sha256:2c48cbb73b1adaee3dc7a181dfdb54d5faaabe8f1310ba09b20720a30c1c0b3d
   integrity_wrapper:
     signature_type: Sigstore-OIDC
@@ -147,43 +149,8 @@ bootstrap_profile:
       secrets_management: {kv_path: secret/data/agents/loyalty-management-agent/prod}
       feature_flags: {adaptive_layer: true}
 
-  inventory:                             # [EXT §6.3] per-environment deployment/inventory record
-    - environment: dev
-      instance_id: lma-dev-5c1a2b
-      agent_id: loyalty-management-agent-v1
-      agent_uuid: 9e3b2f5d-4a8c-4f6e-8b1d-7c9a2e5f3b6d
-      deployed_version: 1.0.0-stable
-      artifact_cid: sha256:aa99b22f0bca3be40cc24507c20ae946246adeea719aa0db4e33b92eabddac91
-      bootstrap_cid: sha256:2c48cbb73b1adaee3dc7a181dfdb54d5faaabe8f1310ba09b20720a30c1c0b3d
-      card_cid: sha256:ae15eaf273fb244103c0411d4470d31677507f415cb560a87607dca4e1b51a44
-      model_versions:
-        - {model_id: churn-scorer, version: "2.3.1", cid: "sha256:b4d8699cedd22d854f2c2b1858074a4984a6658edf493415dda887c8a97fb1a3"}
-      rollout: {strategy: rolling, state: active}
-      health: {status: healthy, last_check: "2026-11-25T00:00:00Z"}
-      metrics_vs_targets:
-        - {metric: redemption_validation_p95_latency_ms, target: "<= 500", actual: 388}
-      autonomy_case_ref: https://grc.example.com/autonomy-cases/loyalty-management-agent-v1/dev
-      last_deployed: "2026-11-24T09:30:00Z"
-      owner: loyalty-platform-team
-    - environment: prod
-      instance_id: lma-prod-7f3c9d
-      agent_id: loyalty-management-agent-v1
-      agent_uuid: 9e3b2f5d-4a8c-4f6e-8b1d-7c9a2e5f3b6d
-      deployed_version: 1.0.0-stable
-      artifact_cid: sha256:084eaf70342aa0978dc0adcee08abc80f3bc6ff10272eedcdf543f25714a1c13
-      bootstrap_cid: sha256:2c48cbb73b1adaee3dc7a181dfdb54d5faaabe8f1310ba09b20720a30c1c0b3d
-      card_cid: sha256:ae15eaf273fb244103c0411d4470d31677507f415cb560a87607dca4e1b51a44
-      model_versions:
-        - {model_id: churn-scorer, version: "2.3.1", cid: "sha256:b4d8699cedd22d854f2c2b1858074a4984a6658edf493415dda887c8a97fb1a3"}
-        - {model_id: offer-selector, version: "1.4.2", cid: "sha256:df383e32cfbc3ad56f9252300f8d9aefe0d204401b4a4b730444406c1b21a983"}
-      rollout: {strategy: canary, state: active, previous_version: "0.9.2"}
-      health: {status: healthy, last_check: "2026-11-25T00:00:00Z"}
-      metrics_vs_targets:
-        - {metric: redemption_validation_p95_latency_ms, target: "<= 500", actual: 412}
-        - {metric: churn_scoring_auc, target: ">= 0.85", actual: 0.86}
-      autonomy_case_ref: https://grc.example.com/autonomy-cases/loyalty-management-agent-v1/prod
-      last_deployed: "2026-11-20T10:00:00Z"
-      owner: loyalty-platform-team
+  # Planned System Function references are not deployed; inventory remains empty.
+  inventory: []
 
   validation:
     spec_schema_uri: https://specs.agentic-operation.dev/spec-444/bootstrap.schema.json
