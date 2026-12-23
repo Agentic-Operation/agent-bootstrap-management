@@ -36,7 +36,7 @@ def test_model_ref_without_binding_fails():
 
 def test_inventory_env_not_in_environments_fails():
     doc = yaml.safe_load(open(GOOD))
-    doc["bootstrap_profile"]["inventory"][0]["environment"] = "qa"
+    doc["bootstrap_profile"]["inventory"] = [{"environment": "qa"}]
     r = run(doc)
     assert r.returncode == 1 and "not in environments" in r.stderr
 
