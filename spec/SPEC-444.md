@@ -6,7 +6,7 @@ Historical lineage is provenance only, non-normative (TM Forum TMF444 v1.0.0 alp
 `annexes/MIGRATION-NOTE.md`. All fields live under a `bootstrap_profile` root key; extensions are
 marked **[EXT]** and tracked against the mapping rows.
 A bootstrap specification is a declarative YAML configuration that, processed by a runtime scaffolder,
-instantiates an AI agent as a runnable software component.
+instantiates an AI agent as a runnable software component. Runtime autonomy enforcement MUST implement the current Spec-443 mandate and MUST NOT grant greater decision or action authority. See the [canonical AI Agent Autonomy Model](https://github.com/Enterprise-Semantics/ai-agent/blob/main/docs/autonomy-model.md).
 
 Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
 identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
@@ -18,7 +18,7 @@ imply agentic behavior, autonomy, authorization, or permission to act.
 Cover block (title `"{Agent Name} — AI Agent Bootstrap Specification"`, doc id, version+date, owner,
 status, conformance class); **Identity & Integrity [M]** — `id`, `name`, `uuid`, `version`, `provider`,
 `content_identifier_cid`, `integrity_wrapper`; MUST match the Spec-443 profile and Spec-445 card.
-**Companion artifacts [M]** — `spec443_profile_ref`, `spec445_agent_card_ref`; bidirectional.
+**Companion artifacts [M]** — `spec443_profile_ref`, `spec445_agent_card_ref`; bidirectional. `autonomy_enforcement` [M] MUST reference the profile's versioned mandate and enforce its level, interaction model, action allowlist, approval gates, escalation behavior, limits, stop control, and evidence sink.
 Conformance clause [M] — [M]/[R]/[O]/[M-cond], section-presence + field-level classes.
 
 ## §1 Generation & Runtime Targeting [M] — `bootstrap_profile.generation`

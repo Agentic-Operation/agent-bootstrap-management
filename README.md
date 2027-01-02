@@ -20,6 +20,8 @@ identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
 this specification defines its artifact. AI involvement does not by itself
 imply agentic behavior, autonomy, authorization, or permission to act.
 
+Runtime autonomy enforcement MUST implement the versioned mandate referenced by Spec-443 and MUST NOT increase its decision or action authority. The governing levels are defined in the [AI Agent Autonomy Model](https://github.com/Enterprise-Semantics/ai-agent/blob/main/docs/autonomy-model.md); AOCL maturity is separate.
+
 ## The triad (sibling repos)
 
 | Verb | Spec | Repo |
