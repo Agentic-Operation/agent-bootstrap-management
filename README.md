@@ -14,6 +14,10 @@ Authority, and the **per-environment deployment/inventory record** (which agent 
   AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
   provenance note in `spec/annexes/MIGRATION-NOTE.md`. **License:** Apache-2.0
 
+
+
+Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent), identifier `ES:CONCEPT:ai-agent`. The canonical definition describes the agent entity; this specification defines this artifact about that agent. AI involvement does not by itself imply agentic behavior, autonomy, authorization, or permission to act.
+
 ## The triad (sibling repos)
 
 | Verb | Spec | Repo |
