@@ -13,43 +13,157 @@
     },
     "catalog_ref": {
       "type": "object",
-      "required": ["catalog", "pinned_version", "entity_id", "lifecycle_status", "role"],
+      "required": [
+        "catalog",
+        "pinned_version",
+        "entity_id",
+        "lifecycle_status",
+        "role"
+      ],
       "properties": {
-        "catalog": {"type": "string", "pattern": "^(dea-catalog-[a-z0-9-]+|dea-governance|dea-metamodel|dea-architecture-framework|dea-metaframework|aocl)$"},
-        "pinned_version": {"type": "string", "minLength": 1},
-        "entity_id": {"$ref": "#/$defs/opendea_id"},
-        "lifecycle_status": {"type": "string", "minLength": 1},
-        "role": {"enum": ["skill", "capability", "process", "data", "information", "interface", "component", "guardrail", "model", "assessment"]}
+        "catalog": {
+          "type": "string",
+          "pattern": "^(dea-catalog-[a-z0-9-]+|dea-governance|dea-metamodel|dea-architecture-framework|dea-metaframework|aocl)$"
+        },
+        "pinned_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_id": {
+          "$ref": "#/$defs/opendea_id"
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "skill",
+            "capability",
+            "process",
+            "data",
+            "information",
+            "interface",
+            "component",
+            "guardrail",
+            "model",
+            "assessment"
+          ]
+        }
       }
     }
   },
   "type": "object",
-  "required": ["bootstrap_profile"],
+  "required": [
+    "bootstrap_profile"
+  ],
   "properties": {
     "bootstrap_profile": {
       "type": "object",
-      "required": ["id", "uuid", "version", "provider", "system_function_reference_mode", "generation", "skill_bindings", "tool_bindings", "security_config", "validation", "lifecycle_hooks"],
+      "required": [
+        "id",
+        "uuid",
+        "version",
+        "provider",
+        "system_function_reference_mode",
+        "generation",
+        "skill_bindings",
+        "tool_bindings",
+        "security_config",
+        "validation",
+        "lifecycle_hooks",
+        "autonomy_enforcement"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-_]*(-bootstrap)?$"},
-        "uuid": {"type": "string", "format": "uuid"},
-        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z0-9.]+)?$"},
-        "provider": {"type": "string", "minLength": 1},
-        "system_function_reference_mode": {"enum": ["planning_design_time", "production"]},
-        "content_identifier_cid": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-        "spec443_profile_ref": {"type": "string"},
-        "spec445_agent_card_ref": {"type": "string"},
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-_]*(-bootstrap)?$"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z0-9.]+)?$"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_function_reference_mode": {
+          "enum": [
+            "planning_design_time",
+            "production"
+          ]
+        },
+        "content_identifier_cid": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "spec443_profile_ref": {
+          "type": "string"
+        },
+        "spec445_agent_card_ref": {
+          "type": "string"
+        },
         "generation": {
           "type": "object",
-          "required": ["target_framework", "language", "output_structure", "include_tests", "generate_dockerfile", "ci_cd_template"],
+          "required": [
+            "target_framework",
+            "language",
+            "output_structure",
+            "include_tests",
+            "generate_dockerfile",
+            "ci_cd_template"
+          ],
           "properties": {
-            "target_framework": {"enum": ["open-agent-spec", "wayflow", "langgraph", "crewai", "autogen", "custom"]},
-            "framework_version_constraint": {"type": "string"},
-            "language": {"enum": ["python", "typescript", "go", "java", "rust"]},
-            "output_structure": {"enum": ["modular", "monolithic", "microservice"]},
-            "include_tests": {"type": "boolean"},
-            "generate_dockerfile": {"type": "boolean"},
-            "ci_cd_template": {"enum": ["github-actions", "gitlab-ci", "jenkins", "none"]},
-            "license_header": {"type": "string"}
+            "target_framework": {
+              "enum": [
+                "open-agent-spec",
+                "wayflow",
+                "langgraph",
+                "crewai",
+                "autogen",
+                "custom"
+              ]
+            },
+            "framework_version_constraint": {
+              "type": "string"
+            },
+            "language": {
+              "enum": [
+                "python",
+                "typescript",
+                "go",
+                "java",
+                "rust"
+              ]
+            },
+            "output_structure": {
+              "enum": [
+                "modular",
+                "monolithic",
+                "microservice"
+              ]
+            },
+            "include_tests": {
+              "type": "boolean"
+            },
+            "generate_dockerfile": {
+              "type": "boolean"
+            },
+            "ci_cd_template": {
+              "enum": [
+                "github-actions",
+                "gitlab-ci",
+                "jenkins",
+                "none"
+              ]
+            },
+            "license_header": {
+              "type": "string"
+            }
           }
         },
         "skill_bindings": {
@@ -57,20 +171,55 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["skill_id", "bound_core_task", "catalog_ref", "implementation"],
+            "required": [
+              "skill_id",
+              "bound_core_task",
+              "catalog_ref",
+              "implementation"
+            ],
             "properties": {
-              "skill_id": {"$ref": "#/$defs/opendea_id"},
-              "bound_core_task": {"$ref": "#/$defs/process_id"},
-              "catalog_ref": {"$ref": "#/$defs/catalog_ref"},
-              "description": {"type": "string"},
+              "skill_id": {
+                "$ref": "#/$defs/opendea_id"
+              },
+              "bound_core_task": {
+                "$ref": "#/$defs/process_id"
+              },
+              "catalog_ref": {
+                "$ref": "#/$defs/catalog_ref"
+              },
+              "description": {
+                "type": "string"
+              },
               "implementation": {
                 "type": "object",
-                "required": ["adapter"],
+                "required": [
+                  "adapter"
+                ],
                 "properties": {
-                  "adapter": {"enum": ["huggingface_pipeline", "mlflow_model", "langgraph_subgraph", "wayflow_node", "python_function", "custom"]},
-                  "model_ref": {"type": "string"},
-                  "entrypoint": {"type": "string"},
-                  "fallback_behavior": {"enum": ["cache_or_default", "retry_with_backoff", "fail_closed", "custom"]}
+                  "adapter": {
+                    "enum": [
+                      "huggingface_pipeline",
+                      "mlflow_model",
+                      "langgraph_subgraph",
+                      "wayflow_node",
+                      "python_function",
+                      "custom"
+                    ]
+                  },
+                  "model_ref": {
+                    "type": "string"
+                  },
+                  "entrypoint": {
+                    "type": "string"
+                  },
+                  "fallback_behavior": {
+                    "enum": [
+                      "cache_or_default",
+                      "retry_with_backoff",
+                      "fail_closed",
+                      "custom"
+                    ]
+                  }
                 }
               }
             }
@@ -80,30 +229,76 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["model_id", "version", "cid", "authority_endpoint", "risk_class"],
+            "required": [
+              "model_id",
+              "version",
+              "cid",
+              "authority_endpoint",
+              "risk_class"
+            ],
             "properties": {
-              "model_id": {"type": "string"},
-              "version": {"type": "string"},
-              "cid": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-              "authority_endpoint": {"type": "string", "format": "uri"},
-              "eval_evidence_ref": {"type": "string", "format": "uri"},
-              "risk_class": {"enum": ["low", "medium", "high"]}
+              "model_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "cid": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              },
+              "authority_endpoint": {
+                "type": "string",
+                "format": "uri"
+              },
+              "eval_evidence_ref": {
+                "type": "string",
+                "format": "uri"
+              },
+              "risk_class": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
             }
           }
         },
         "tool_bindings": {
           "type": "object",
-          "propertyNames": {"$ref": "#/$defs/opendea_id"},
+          "propertyNames": {
+            "$ref": "#/$defs/opendea_id"
+          },
           "additionalProperties": {
             "type": "object",
-            "required": ["type"],
+            "required": [
+              "type"
+            ],
             "properties": {
-              "type": {"enum": ["mcp_tool", "mcp_resource", "rest_api", "function"]},
-              "catalog_ref": {"$ref": "#/$defs/catalog_ref"},
-              "mcp_server": {"type": "string"},
-              "function_name": {"type": "string"},
-              "resource_path": {"type": "string"},
-              "auth_scope": {"type": "string"}
+              "type": {
+                "enum": [
+                  "mcp_tool",
+                  "mcp_resource",
+                  "rest_api",
+                  "function"
+                ]
+              },
+              "catalog_ref": {
+                "$ref": "#/$defs/catalog_ref"
+              },
+              "mcp_server": {
+                "type": "string"
+              },
+              "function_name": {
+                "type": "string"
+              },
+              "resource_path": {
+                "type": "string"
+              },
+              "auth_scope": {
+                "type": "string"
+              }
             }
           }
         },
@@ -111,14 +306,49 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name", "transport", "env_secrets"],
+            "required": [
+              "name",
+              "transport",
+              "env_secrets"
+            ],
             "properties": {
-              "name": {"type": "string"},
-              "transport": {"enum": ["stdio", "sse", "websocket", "http"]},
-              "command": {"type": "string"},
-              "args": {"type": "array", "items": {"type": "string"}},
-              "env_secrets": {"type": "array", "items": {"type": "string"}},
-              "health_check": {"type": "object", "properties": {"endpoint": {"type": "string"}, "timeout": {"type": "string"}}}
+              "name": {
+                "type": "string"
+              },
+              "transport": {
+                "enum": [
+                  "stdio",
+                  "sse",
+                  "websocket",
+                  "http"
+                ]
+              },
+              "command": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env_secrets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "health_check": {
+                "type": "object",
+                "properties": {
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "type": "string"
+                  }
+                }
+              }
             }
           }
         },
@@ -126,74 +356,331 @@
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["handler_module", "config"],
-            "properties": {"handler_module": {"type": "string"}, "config": {"type": "object"}}
-          }
-        },
-        "security_config": {
-          "type": "object",
-          "required": ["auth", "secrets_management", "sigstore_integration"],
-          "properties": {
-            "auth": {
-              "type": "object",
-              "required": ["provider", "client_id_env", "token_validation", "scopes_required"],
-              "properties": {
-                "provider": {"enum": ["oauth2_oidc", "keycloak", "mtls", "api_key", "custom"]},
-                "issuer": {"type": "string", "format": "uri"},
-                "client_id_env": {"type": "string"},
-                "token_validation": {"enum": ["jwks_uri", "introspection", "static_jwk"]},
-                "scopes_required": {"type": "array", "items": {"type": "string"}}
-              }
-            },
-            "secrets_management": {
-              "type": "object",
-              "required": ["backend"],
-              "properties": {
-                "backend": {"enum": ["aws_secrets", "gcp_secret_manager", "hashicorp_vault", "kubernetes_secrets", "env_only"]},
-                "kv_path": {"type": "string"},
-                "refresh_interval": {"type": "string"}
-              }
-            },
-            "sigstore_integration": {
-              "type": "object",
-              "required": ["enabled"],
-              "properties": {
-                "enabled": {"type": "boolean"},
-                "issuer": {"type": "string", "format": "uri"},
-                "rekor_url": {"type": "string", "format": "uri"},
-                "sign_artifacts": {"type": "array", "items": {"type": "string"}}
+            "required": [
+              "handler_module",
+              "config"
+            ],
+            "properties": {
+              "handler_module": {
+                "type": "string"
+              },
+              "config": {
+                "type": "object"
               }
             }
           }
         },
-        "deployment": {"type": "object"},
+        "security_config": {
+          "type": "object",
+          "required": [
+            "auth",
+            "secrets_management",
+            "sigstore_integration"
+          ],
+          "properties": {
+            "auth": {
+              "type": "object",
+              "required": [
+                "provider",
+                "client_id_env",
+                "token_validation",
+                "scopes_required"
+              ],
+              "properties": {
+                "provider": {
+                  "enum": [
+                    "oauth2_oidc",
+                    "keycloak",
+                    "mtls",
+                    "api_key",
+                    "custom"
+                  ]
+                },
+                "issuer": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "client_id_env": {
+                  "type": "string"
+                },
+                "token_validation": {
+                  "enum": [
+                    "jwks_uri",
+                    "introspection",
+                    "static_jwk"
+                  ]
+                },
+                "scopes_required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "secrets_management": {
+              "type": "object",
+              "required": [
+                "backend"
+              ],
+              "properties": {
+                "backend": {
+                  "enum": [
+                    "aws_secrets",
+                    "gcp_secret_manager",
+                    "hashicorp_vault",
+                    "kubernetes_secrets",
+                    "env_only"
+                  ]
+                },
+                "kv_path": {
+                  "type": "string"
+                },
+                "refresh_interval": {
+                  "type": "string"
+                }
+              }
+            },
+            "sigstore_integration": {
+              "type": "object",
+              "required": [
+                "enabled"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "issuer": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "rekor_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "sign_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deployment": {
+          "type": "object"
+        },
         "environments": {
           "type": "array",
-          "items": {"$ref": "environment-override.schema.json"}
+          "items": {
+            "$ref": "environment-override.schema.json"
+          }
         },
         "inventory": {
           "type": "array",
-          "items": {"$ref": "inventory-record.schema.json"}
+          "items": {
+            "$ref": "inventory-record.schema.json"
+          }
         },
         "validation": {
           "type": "object",
-          "required": ["spec_schema_uri", "strict_mode", "pre_commit_hooks", "failure_policy"],
+          "required": [
+            "spec_schema_uri",
+            "strict_mode",
+            "pre_commit_hooks",
+            "failure_policy"
+          ],
           "properties": {
-            "spec_schema_uri": {"type": "string", "format": "uri"},
-            "strict_mode": {"type": "boolean"},
-            "pre_commit_hooks": {"type": "array", "items": {"type": "string"}, "minItems": 2},
-            "failure_policy": {"enum": ["fail_commit", "warn_only", "log_only"]}
+            "spec_schema_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "strict_mode": {
+              "type": "boolean"
+            },
+            "pre_commit_hooks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            "failure_policy": {
+              "enum": [
+                "fail_commit",
+                "warn_only",
+                "log_only"
+              ]
+            }
           }
         },
-        "testing": {"type": "object"},
+        "testing": {
+          "type": "object"
+        },
         "lifecycle_hooks": {
           "type": "object",
-          "required": ["pre_deploy"],
+          "required": [
+            "pre_deploy"
+          ],
           "properties": {
-            "pre_bootstrap": {"type": "array", "items": {"type": "object"}},
-            "post_bootstrap": {"type": "array", "items": {"type": "object"}},
-            "pre_deploy": {"type": "array", "items": {"type": "object", "required": ["script", "fail_on_error"], "properties": {"script": {"type": "string"}, "fail_on_error": {"type": "boolean"}, "requires_auth": {"type": "boolean"}}}}
+            "pre_bootstrap": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "post_bootstrap": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "pre_deploy": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "script",
+                  "fail_on_error"
+                ],
+                "properties": {
+                  "script": {
+                    "type": "string"
+                  },
+                  "fail_on_error": {
+                    "type": "boolean"
+                  },
+                  "requires_auth": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
           }
+        },
+        "autonomy_enforcement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "autonomy_profile_ref",
+            "autonomy_level",
+            "interaction_model",
+            "permitted_action_bindings",
+            "approval_gates",
+            "escalation_route",
+            "stop_controller",
+            "audit_sink"
+          ],
+          "properties": {
+            "autonomy_profile_ref": {
+              "type": "string",
+              "format": "uri"
+            },
+            "autonomy_level": {
+              "enum": [
+                "L1",
+                "L2",
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "interaction_model": {
+              "enum": [
+                "HITL",
+                "HOTL",
+                "HOOTL"
+              ]
+            },
+            "permitted_action_bindings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "approval_gates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "escalation_route": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stop_controller": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audit_sink": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "autonomy_level": {
+                    "enum": [
+                      "L1",
+                      "L2",
+                      "L3"
+                    ]
+                  }
+                },
+                "required": [
+                  "autonomy_level"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "interaction_model": {
+                    "const": "HITL"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "autonomy_level": {
+                    "const": "L4"
+                  }
+                },
+                "required": [
+                  "autonomy_level"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "interaction_model": {
+                    "const": "HOTL"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "autonomy_level": {
+                    "const": "L5"
+                  }
+                },
+                "required": [
+                  "autonomy_level"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "interaction_model": {
+                    "const": "HOOTL"
+                  }
+                }
+              }
+            }
+          ]
         }
       }
     }

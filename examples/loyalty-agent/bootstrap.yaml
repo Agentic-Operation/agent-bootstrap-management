@@ -17,6 +17,15 @@ bootstrap_profile:
     transparency_log: https://rekor.sigstore.dev
   spec443_profile_ref: https://github.com/Agentic-Operation/agent-profile-management/blob/main/examples/loyalty-agent/profile.json
   spec445_agent_card_ref: https://github.com/Agentic-Operation/agent-discovery-card/blob/main/examples/loyalty-agent/card.json
+  autonomy_enforcement:
+    autonomy_profile_ref: https://github.com/Enterprise-Semantics/ai-agent/blob/main/examples/autonomy-profile.yaml
+    autonomy_level: L3
+    interaction_model: HITL
+    permitted_action_bindings: [read-member-profile, draft-response]
+    approval_gates: [send-response-to-member, change-member-tier, issue-exception-credit]
+    escalation_route: loyalty-operations
+    stop_controller: loyalty-operations-control
+    audit_sink: agent-audit-stream
 
   generation:
     target_framework: wayflow            # cross-check: Spec-443 §3.4 execution_engine = WayFlow
