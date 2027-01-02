@@ -1,4 +1,5 @@
 # AI Agent Bootstrap Management: Spec-444
+
 ## An AI Agent Bootstrap Specification
 
 **Spec-444** is the *onboard* contract of the agent triad: a declarative YAML (`bootstrap_profile` root
@@ -13,6 +14,11 @@ Authority, and the **per-environment deployment/inventory record** (which agent 
 - **Status:** Draft — `spec/SPEC-444.md` v1.0.0-alpha merged on `main` (PRs #1–#3), re-based per
   AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
   provenance note in `spec/annexes/MIGRATION-NOTE.md`. **License:** Apache-2.0
+
+Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
+identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
+this specification defines its artifact. AI involvement does not by itself
+imply agentic behavior, autonomy, authorization, or permission to act.
 
 ## The triad (sibling repos)
 
